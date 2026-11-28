@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Colors */
+  --color-primary: #8ECAE6;
+  --color-secondary: #FFC8DD;
+  --color-btn: #F4A6C1;
+  --color-bg-custom: #FFF8FA;
+  --color-text-custom: #536779;
+
+  /* Fonts */
+  --font-button: "Caveat", serif;
+}

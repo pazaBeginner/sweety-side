@@ -1,9 +1,6 @@
 import react from '@vitejs/plugin-react'
-import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
-import autoprefixer from 'autoprefixer'
-import postcss from 'postcss'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -11,12 +8,13 @@ export default defineConfig({
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
+  },
   plugins: [
     react(),
     tailwindcss(),
-    autoprefixer(),
-    postcss({
-      plugins: [tailwindcss(), autoprefixer()],
-    }),
   ],
 })

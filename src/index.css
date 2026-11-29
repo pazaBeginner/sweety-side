@@ -1,13 +1,97 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colors */
-  --color-primary: #8ECAE6;
-  --color-secondary: #FFC8DD;
-  --color-btn: #F4A6C1;
-  --color-bg-custom: #FFF8FA;
-  --color-text-custom: #536779;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-cream: #FFF6E8;
+  --color-sand: #F8E6CA;
+  --color-espresso: #372116;
+  --color-cocoa: #965B38;
+  --color-butter: #FFE265;
+  --color-tangerine: #FF9257;
+  --color-berry: #FF87AB;
+  --color-lavender: #C9BCFF;
+}
 
-  /* Fonts */
-  --font-button: "Caveat", serif;
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFF6E8;
+    color: #372116;
+  }
+}
+
+@keyframes mello-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-mello-marquee {
+  display: flex;
+  width: max-content;
+  animation: mello-marquee 24s linear infinite;
+}
+
+.animate-mello-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.75);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes drawer-in {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mello-marquee {
+    animation: none;
+  }
+  .animate-badge-pop,
+  .animate-modal-in,
+  .animate-drawer-in {
+    animation: none;
+  }
 }

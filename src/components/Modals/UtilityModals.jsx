@@ -43,15 +43,15 @@ export const FlavorFinderModal = ({ isOpen, onClose, onAddToCart, onSelectProduc
       aria-label="Find your flavor"
     >
       <div
-        className="animate-modal-in w-full max-w-[540px] rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-6 md:p-8 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
+        className="animate-modal-in w-full max-w-[540px] max-h-[90dvh] overflow-y-auto rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-5 sm:p-6 md:p-8 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#965B38]">
               Flavor Finder
             </p>
-            <h3 className="text-[24px] font-extrabold tracking-[-0.025em] text-[#372116] mt-1">
+            <h3 className="text-[21px] sm:text-[24px] font-extrabold tracking-[-0.025em] text-[#372116] mt-1">
               What is your break craving?
             </h3>
           </div>
@@ -59,7 +59,7 @@ export const FlavorFinderModal = ({ isOpen, onClose, onAddToCart, onSelectProduc
             type="button"
             onClick={onClose}
             aria-label="Close flavor finder"
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -105,14 +105,14 @@ export const FlavorFinderModal = ({ isOpen, onClose, onAddToCart, onSelectProduc
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
           <button
             type="button"
             onClick={() => {
               onClose();
               onSelectProduct(matchedProduct);
             }}
-            className="text-[13px] font-semibold underline text-[#372116] hover:text-[#965B38] cursor-pointer"
+            className="text-[13px] font-semibold underline text-[#372116] hover:text-[#965B38] cursor-pointer text-center sm:text-left"
           >
             View details
           </button>
@@ -150,15 +150,15 @@ export const AccountModal = ({
       aria-label="Mello Member Account"
     >
       <div
-        className="animate-modal-in w-full max-w-[500px] rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-6 md:p-7 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
+        className="animate-modal-in w-full max-w-[500px] max-h-[90dvh] overflow-y-auto rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-5 sm:p-6 md:p-7 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#965B38]">
               Mello Club
             </p>
-            <h3 className="text-[22px] font-extrabold tracking-[-0.02em] text-[#372116]">
+            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.02em] text-[#372116]">
               Saved Flavors & Orders
             </h3>
           </div>
@@ -166,7 +166,7 @@ export const AccountModal = ({
             type="button"
             onClick={onClose}
             aria-label="Close account"
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -181,7 +181,7 @@ export const AccountModal = ({
               Tap &ldquo;Save&rdquo; on any flavor card to keep your favorites handy here.
             </p>
           ) : (
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {favoriteProducts.map((p) => (
                 <button
                   key={p.id}
@@ -270,15 +270,15 @@ export const ShareMomentModal = ({ isOpen, onClose }) => {
       aria-label="Share your Mello moment"
     >
       <div
-        className="animate-modal-in w-full max-w-[460px] rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-6 md:p-7 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
+        className="animate-modal-in w-full max-w-[460px] max-h-[90dvh] overflow-y-auto rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-5 sm:p-6 md:p-7 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#965B38]">
               #MelloMoment
             </p>
-            <h3 className="text-[22px] font-extrabold tracking-[-0.02em] text-[#372116]">
+            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.02em] text-[#372116]">
               Share where you unwrap Mello.
             </h3>
           </div>
@@ -286,7 +286,7 @@ export const ShareMomentModal = ({ isOpen, onClose }) => {
             type="button"
             onClick={resetAndClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -388,15 +388,15 @@ export const InfoModal = ({ topic, onClose }) => {
       aria-label={info.title}
     >
       <div
-        className="animate-modal-in w-full max-w-[460px] rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-6 md:p-7 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
+        className="animate-modal-in w-full max-w-[460px] max-h-[90dvh] overflow-y-auto rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] p-5 sm:p-6 md:p-7 shadow-[0_20px_50px_rgba(55,33,22,0.22)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#965B38]">
               {info.eyebrow}
             </p>
-            <h3 className="text-[22px] font-extrabold tracking-[-0.02em] text-[#372116] mt-1">
+            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.02em] text-[#372116] mt-1">
               {info.title}
             </h3>
           </div>
@@ -404,7 +404,7 @@ export const InfoModal = ({ topic, onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] cursor-pointer shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
           </button>

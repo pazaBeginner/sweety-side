@@ -278,15 +278,15 @@ const HomePage = () => {
 
       {/* Subtle Add-to-Cart Toast */}
       {toastMessage && !isCartOpen && (
-        <div className="fixed bottom-5 right-5 z-40 animate-modal-in flex items-center gap-3 rounded-full border-[1.25px] border-[#372116] bg-[#372116] text-[#FFF6E8] pl-4 pr-2 py-2 shadow-[0_10px_25px_rgba(55,33,22,0.25)]">
-          <span className="text-[12.5px] font-semibold">{toastMessage}</span>
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-40 animate-modal-in flex items-center justify-between gap-3 rounded-full border-[1.25px] border-[#372116] bg-[#372116] text-[#FFF6E8] pl-4 pr-2 py-2 shadow-[0_10px_25px_rgba(55,33,22,0.25)]">
+          <span className="text-[12.5px] font-semibold truncate">{toastMessage}</span>
           <button
             type="button"
             onClick={() => {
               setToastMessage(null);
               setIsCartOpen(true);
             }}
-            className="rounded-full bg-[#FFE265] text-[#372116] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.03em] hover:bg-[#F5D042] transition-colors cursor-pointer"
+            className="rounded-full bg-[#FFE265] text-[#372116] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.03em] hover:bg-[#F5D042] transition-colors cursor-pointer shrink-0"
           >
             View Bag
           </button>

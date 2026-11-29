@@ -70,32 +70,32 @@ const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#372116]/45 backdrop-blur-xs p-4 pt-12 md:pt-20"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#372116]/45 backdrop-blur-xs p-3 sm:p-4 pt-6 sm:pt-12 md:pt-20"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label="Search MELLO chocolate"
     >
       <div
-        className="animate-modal-in w-full max-w-[680px] rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] shadow-[0_20px_50px_rgba(55,33,22,0.22)] overflow-hidden"
+        className="animate-modal-in w-full max-w-[680px] max-h-[88dvh] flex flex-col rounded-[24px] border-[1.5px] border-[#372116] bg-[#FFF6E8] shadow-[0_20px_50px_rgba(55,33,22,0.22)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-5 py-4 bg-[#FFFDF9] border-b border-[#372116]/15">
+        <div className="flex items-center gap-2.5 sm:gap-3 px-4 sm:px-5 py-3.5 sm:py-4 bg-[#FFFDF9] border-b border-[#372116]/15 shrink-0">
           <SearchIcon className="w-5 h-5 text-[#372116] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search flavors, ingredients, or moods (e.g. strawberry, salt, mix)..."
-            className="w-full bg-transparent text-[15px] text-[#372116] placeholder:text-[#967D6C] focus:outline-none"
+            placeholder="Search flavors or ingredients..."
+            className="w-full min-w-0 bg-transparent text-[14px] sm:text-[15px] text-[#372116] placeholder:text-[#967D6C] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="text-[12px] font-semibold text-[#965B38] hover:text-[#372116] px-2 py-1 cursor-pointer"
+              className="text-[12px] font-semibold text-[#965B38] hover:text-[#372116] px-2 py-1 cursor-pointer shrink-0"
             >
               Clear
             </button>
@@ -104,14 +104,14 @@ const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
             type="button"
             onClick={handleClose}
             aria-label="Close search"
-            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] text-[#372116] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full flex items-center justify-center hover:bg-[#F8E6CA] text-[#372116] transition-colors cursor-pointer shrink-0"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="px-5 py-3 flex items-center gap-2 border-b border-[#372116]/10 bg-[#FFF6E8] overflow-x-auto">
+        <div className="px-4 sm:px-5 py-3 flex items-center gap-2 border-b border-[#372116]/10 bg-[#FFF6E8] overflow-x-auto shrink-0">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
@@ -129,7 +129,7 @@ const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
         </div>
 
         {/* Results */}
-        <div className="max-h-[60vh] overflow-y-auto p-5 space-y-3">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
           {filteredItems.length === 0 ? (
             <div className="py-10 text-center">
               <p className="text-[15px] font-bold text-[#372116]">
@@ -147,20 +147,20 @@ const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
                 <div
                   key={item.id}
                   onClick={() => {
-                    onClose();
+                    handleClose();
                     onSelectProduct(item);
                   }}
-                  className="group flex items-center justify-between gap-4 rounded-[16px] border border-[#372116]/20 bg-[#FFFDF9] p-3 transition-all duration-150 hover:border-[#372116] hover:shadow-[3px_3px_0_#372116] cursor-pointer"
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 rounded-[16px] border border-[#372116]/20 bg-[#FFFDF9] p-3 transition-all duration-150 hover:border-[#372116] hover:shadow-[3px_3px_0_#372116] cursor-pointer"
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                     <img
                       src={item.image}
                       alt={item.displayName}
                       referrerPolicy="no-referrer"
-                      className="w-16 h-16 rounded-[10px] object-cover shrink-0 bg-[#F8E6CA]"
+                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-[10px] object-cover shrink-0 bg-[#F8E6CA]"
                     />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <h4 className="text-[14px] font-extrabold text-[#372116] truncate">
                           {item.displayName}
                         </h4>
@@ -180,7 +180,7 @@ const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
                   <button
                     type="button"
                     onClick={(e) => handleQuickAdd(e, item)}
-                    className={`px-4 py-2 rounded-full border border-[#372116] text-[11.5px] font-extrabold uppercase tracking-[0.03em] transition-all duration-150 shrink-0 cursor-pointer active:scale-95 ${
+                    className={`w-full sm:w-auto px-4 py-2 rounded-full border border-[#372116] text-[11.5px] font-extrabold uppercase tracking-[0.03em] transition-all duration-150 shrink-0 cursor-pointer active:scale-95 ${
                       isAdded
                         ? 'bg-[#372116] text-[#FFE265]'
                         : 'bg-[#FFE265] text-[#372116] hover:bg-[#F5D042]'

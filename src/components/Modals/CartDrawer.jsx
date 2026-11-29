@@ -99,7 +99,7 @@ const CartDrawer = ({
       aria-label="Shopping Bag"
     >
       <aside
-        className="animate-drawer-in w-full max-w-[440px] h-full bg-[#FFF6E8] border-l-[1.5px] border-[#372116] flex flex-col justify-between shadow-[-12px_0_40px_rgba(55,33,22,0.18)]"
+        className="animate-drawer-in w-full max-w-[440px] h-[100dvh] bg-[#FFF6E8] border-l-[1.5px] border-[#372116] flex flex-col justify-between shadow-[-12px_0_40px_rgba(55,33,22,0.18)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}

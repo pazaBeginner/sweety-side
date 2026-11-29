@@ -16,7 +16,7 @@ const Navbar = ({
   return (
     <header className="sticky top-0 z-40 w-full">
       {/* Announcement Bar */}
-      <div className="bg-[#372116] text-[#FFF6E8] h-9 px-4 flex items-center justify-center gap-2 text-[12px] font-medium tracking-[0.01em]">
+      <div className="bg-[#372116] text-[#FFF6E8] h-8 md:h-9 px-4 flex items-center justify-center gap-2 text-[11.5px] md:text-[12px] font-medium tracking-[0.01em]">
         <ChocoMiniIcon className="w-4 h-4 shrink-0" />
         <span className="truncate">Meet your next favorite chocolate.</span>
         <ChocoMiniIcon className="w-4 h-4 shrink-0" />
@@ -24,7 +24,7 @@ const Navbar = ({
 
       {/* Main Navigation */}
       <div className="bg-[#FFFBF4]/95 backdrop-blur-md border-b border-[#372116]/10 shadow-[0_1px_12px_rgba(55,33,22,0.04)]">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-5 md:px-10 h-14 md:h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <a
             href="#top"
@@ -102,7 +102,7 @@ const Navbar = ({
         </div>
 
         {/* Mobile Nav Strip */}
-        <div className="flex md:hidden items-center justify-center gap-6 py-2 border-t border-[#372116]/10 text-[13px] font-medium text-[#372116]">
+        <div className="flex md:hidden items-center justify-center gap-6 py-1.5 border-t border-[#372116]/10 text-[12.5px] font-medium text-[#372116]">
           <button
             type="button"
             onClick={() => onNavigateSection('shop')}

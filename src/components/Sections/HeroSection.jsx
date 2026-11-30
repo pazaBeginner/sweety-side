@@ -12,7 +12,7 @@ const HeroSection = ({ onShopChocolate, onFindFlavor }) => {
     <section id="top" className="bg-[#FFF6E8] overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 pt-8 pb-10 md:pt-12 md:pb-14 grid md:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center">
         {/* Left Copy */}
-        <div className="max-w-[520px]">
+        <div className="max-w-[520px] animate-hero-fade-up [animation-delay:80ms]">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#372116] bg-[#FFFBF4] px-3.5 py-1.5 text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#372116]">
             <ChocoMiniIcon className="w-3.5 h-3.5" />
             <span>LITTLE BREAKS. BIG CHOCOLATE ENERGY.</span>
@@ -44,7 +44,7 @@ const HeroSection = ({ onShopChocolate, onFindFlavor }) => {
         </div>
 
         {/* Right Hero Composition */}
-        <div className="flex justify-center md:justify-end">
+        <div className="flex justify-center md:justify-end animate-hero-fade-up [animation-delay:180ms]">
           <div className="relative w-full max-w-[475px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015]">
             <img
               src="/assets/mello/hero-bars.png"

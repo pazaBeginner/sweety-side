@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { PRODUCTS } from '../../data/melloData';
+import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import Button from '../Elements/Button/Button';
-import { CloseIcon } from '../Elements/MelloIcons';
+import { CloseIcon, WhatsAppIcon } from '../Elements/MelloIcons';
 
 const MOOD_OPTIONS = [
   {
@@ -412,8 +413,20 @@ export const InfoModal = ({ topic, onClose }) => {
 
         <p className="mt-4 text-[14px] leading-[1.6] text-[#5C4334]">{info.body}</p>
 
-        <div className="mt-6">
-          <Button onClick={onClose}>GOT IT</Button>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {topic === 'contact' && (
+            <Button
+              href={buildWhatsAppUrl('Hi MELLO! I have a question about an order.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
+            >
+              CHAT ON WHATSAPP
+            </Button>
+          )}
+          <Button onClick={onClose} showArrow={topic !== 'contact'}>
+            GOT IT
+          </Button>
         </div>
       </div>
     </div>

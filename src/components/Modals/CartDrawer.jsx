@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { MELLO_MIX_PRODUCT } from '../../data/melloData';
+import {
+  buildWhatsAppOrderMessage,
+  buildWhatsAppUrl,
+} from '../../utils/whatsapp';
 import Button from '../Elements/Button/Button';
-import { CloseIcon } from '../Elements/MelloIcons';
+import { CloseIcon, WhatsAppIcon } from '../Elements/MelloIcons';
 
 const FREE_SHIPPING_THRESHOLD = 25;
 
@@ -60,6 +64,21 @@ const CartDrawer = ({
   const progressPct = Math.min(100, (discountedSubtotal / FREE_SHIPPING_THRESHOLD) * 100);
   const hasMelloMix = cartItems.some((item) => item.product.id === MELLO_MIX_PRODUCT.id);
 
+  const hasCustomerDetails = Boolean(
+    formData.name.trim() || formData.email.trim() || formData.address.trim()
+  );
+
+  const directWhatsAppMessage = buildWhatsAppOrderMessage({
+    cartItems,
+    subtotal,
+    discount,
+    appliedPromo,
+    shipping,
+    total,
+    customer: hasCustomerDetails ? formData : null,
+  });
+  const directWhatsAppUrl = buildWhatsAppUrl(directWhatsAppMessage);
+
   const handleApplyPromo = (e) => {
     e.preventDefault();
     const code = promoInput.trim().toUpperCase();
@@ -71,16 +90,42 @@ const CartDrawer = ({
     }
   };
 
-  const handlePlaceOrder = (e) => {
-    e.preventDefault();
+  const finalizeOrder = (customer = null, shouldTriggerNavigation = false) => {
     const orderNumber = `ML-${Math.floor(1000 + Math.random() * 9000)}`;
+    const whatsappMessage = buildWhatsAppOrderMessage({
+      cartItems,
+      subtotal,
+      discount,
+      appliedPromo,
+      shipping,
+      total,
+      orderNumber,
+      customer,
+    });
+    const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+
+    if (shouldTriggerNavigation) {
+      const link = document.createElement('a');
+      link.href = whatsappUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.display = 'none';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => {
+        link.remove();
+      }, 150);
+    }
+
     const snapshot = {
       orderNumber,
-      customerName: formData.name,
-      email: formData.email,
+      customerName: customer?.name || '',
+      email: customer?.email || '',
       total,
       itemCount: cartItems.reduce((sum, i) => sum + i.quantity, 0),
       createdAt: new Date().toLocaleDateString(),
+      whatsappUrl,
+      whatsappMessage,
     };
     setOrderSummary(snapshot);
     onOrderPlaced?.(snapshot);
@@ -88,6 +133,17 @@ const CartDrawer = ({
     setAppliedPromo(null);
     setPromoInput('');
     setCheckoutStep('confirmed');
+  };
+
+  const handleDirectWhatsAppOrder = () => {
+    setTimeout(() => {
+      finalizeOrder(null, false);
+    }, 150);
+  };
+
+  const handlePlaceOrder = (e) => {
+    e.preventDefault();
+    finalizeOrder(formData, true);
   };
 
   return (
@@ -150,26 +206,40 @@ const CartDrawer = ({
           {checkoutStep === 'confirmed' && orderSummary ? (
             <div className="rounded-[20px] border-[1.25px] border-[#372116] bg-[#FFE265] p-6 text-center my-4">
               <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#372116]">
-                Sweet Success
+                WhatsApp Order Ready
               </p>
               <h3 className="text-[24px] font-extrabold tracking-[-0.02em] text-[#372116] mt-2">
-                Order #{orderSummary.orderNumber} Confirmed!
+                Order #{orderSummary.orderNumber} Sent!
               </h3>
               <p className="text-[13.5px] text-[#372116]/85 mt-2">
                 Thanks, {orderSummary.customerName || 'friend'}! Your{' '}
                 {orderSummary.itemCount} Mello treat(s) (${orderSummary.total.toFixed(2)})
-                are being packed with care.
+                have been formatted for WhatsApp.
               </p>
-              <div className="mt-6">
-                <Button
-                  fullWidth
+              {orderSummary.whatsappUrl && (
+                <div className="mt-5">
+                  <Button
+                    href={orderSummary.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    fullWidth
+                    icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
+                  >
+                    OPEN WHATSAPP CHAT
+                  </Button>
+                </div>
+              )}
+              <div className="mt-3">
+                <button
+                  type="button"
                   onClick={() => {
                     setCheckoutStep('cart');
                     onClose();
                   }}
+                  className="text-[12.5px] font-bold underline text-[#372116] hover:text-[#965B38] cursor-pointer"
                 >
-                  BACK TO SHOPPING
-                </Button>
+                  Back to shopping
+                </button>
               </div>
             </div>
           ) : checkoutStep === 'checkout' ? (
@@ -394,16 +464,36 @@ const CartDrawer = ({
               </div>
             </div>
 
-            <Button fullWidth onClick={() => setCheckoutStep('checkout')}>
-              PROCEED TO CHECKOUT
+            <Button
+              href={directWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleDirectWhatsAppOrder}
+              fullWidth
+              icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
+            >
+              {`ORDER VIA WHATSAPP · $${total.toFixed(2)}`}
             </Button>
+
+            <button
+              type="button"
+              onClick={() => setCheckoutStep('checkout')}
+              className="w-full text-center text-[12px] font-semibold underline text-[#5C4334] hover:text-[#372116] transition-colors cursor-pointer py-0.5"
+            >
+              Add delivery details before ordering
+            </button>
           </div>
         )}
 
         {checkoutStep === 'checkout' && (
           <div className="px-6 py-4 bg-[#FFFDF9] border-t border-[#372116]/15">
-            <Button type="submit" form="mello-checkout-form" fullWidth>
-              {`PLACE ORDER · $${total.toFixed(2)}`}
+            <Button
+              type="submit"
+              form="mello-checkout-form"
+              fullWidth
+              icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
+            >
+              {`SEND ORDER TO WHATSAPP · $${total.toFixed(2)}`}
             </Button>
           </div>
         )}

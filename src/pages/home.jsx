@@ -179,7 +179,7 @@ const HomePage = () => {
   const totalCartCount = cartItems.reduce((sum, entry) => sum + entry.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF6E8] text-[#372116]">
+    <div className="animate-page-fade-in min-h-screen flex flex-col bg-[#FFF6E8] text-[#372116]">
       <Navbar
         cartCount={totalCartCount}
         onOpenSearch={() => setIsSearchOpen(true)}

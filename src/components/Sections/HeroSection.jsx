@@ -11,7 +11,6 @@ const HeroSection = ({ onShopChocolate, onFindFlavor }) => {
   return (
     <section id="top" className="bg-[#FFF6E8] overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10 pt-8 pb-10 md:pt-12 md:pb-14 grid md:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-center">
-        {/* Left Copy */}
         <div className="max-w-[520px] animate-hero-fade-up [animation-delay:80ms]">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#372116] bg-[#FFFBF4] px-3.5 py-1.5 text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#372116]">
             <ChocoMiniIcon className="w-3.5 h-3.5" />

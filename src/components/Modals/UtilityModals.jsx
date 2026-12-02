@@ -1,8 +1,16 @@
+<<<<<<< HEAD
 import { useState } from "react";
 import { PRODUCTS } from "../../data/melloData";
 import { buildWhatsAppUrl } from "../../utils/whatsapp";
 import Button from "../Elements/Button/Button";
 import { CloseIcon, WhatsAppIcon } from "../Elements/MelloIcons";
+=======
+import { useState } from 'react';
+import { PRODUCTS } from '../../data/melloData';
+import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import Button from '../Elements/Button/Button';
+import { CloseIcon, WhatsAppIcon } from '../Elements/MelloIcons';
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
 
 const MOOD_OPTIONS = [
   {
@@ -423,11 +431,17 @@ export const InfoModal = ({ topic, onClose }) => {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
+<<<<<<< HEAD
           {topic === "contact" && (
             <Button
               href={buildWhatsAppUrl(
                 "Hi MELLO! I have a question about an order.",
               )}
+=======
+          {topic === 'contact' && (
+            <Button
+              href={buildWhatsAppUrl('Hi MELLO! I have a question about an order.')}
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
               target="_blank"
               rel="noopener noreferrer"
               icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
@@ -435,7 +449,11 @@ export const InfoModal = ({ topic, onClose }) => {
               CHAT ON WHATSAPP
             </Button>
           )}
+<<<<<<< HEAD
           <Button onClick={onClose} showArrow={topic !== "contact"}>
+=======
+          <Button onClick={onClose} showArrow={topic !== 'contact'}>
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
             GOT IT
           </Button>
         </div>

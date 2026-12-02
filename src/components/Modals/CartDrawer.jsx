@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import { MELLO_MIX_PRODUCT } from "../../data/melloData";
 import {
@@ -6,6 +7,16 @@ import {
 } from "../../utils/whatsapp";
 import Button from "../Elements/Button/Button";
 import { CloseIcon, WhatsAppIcon } from "../Elements/MelloIcons";
+=======
+import { useEffect, useState } from 'react';
+import { MELLO_MIX_PRODUCT } from '../../data/melloData';
+import {
+  buildWhatsAppOrderMessage,
+  buildWhatsAppUrl,
+} from '../../utils/whatsapp';
+import Button from '../Elements/Button/Button';
+import { CloseIcon, WhatsAppIcon } from '../Elements/MelloIcons';
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
 
 const FREE_SHIPPING_THRESHOLD = 50000;
 
@@ -89,6 +100,21 @@ const CartDrawer = ({
   });
   const directWhatsAppUrl = buildWhatsAppUrl(directWhatsAppMessage);
 
+  const hasCustomerDetails = Boolean(
+    formData.name.trim() || formData.email.trim() || formData.address.trim()
+  );
+
+  const directWhatsAppMessage = buildWhatsAppOrderMessage({
+    cartItems,
+    subtotal,
+    discount,
+    appliedPromo,
+    shipping,
+    total,
+    customer: hasCustomerDetails ? formData : null,
+  });
+  const directWhatsAppUrl = buildWhatsAppUrl(directWhatsAppMessage);
+
   const handleApplyPromo = (e) => {
     e.preventDefault();
     const code = promoInput.trim().toUpperCase();
@@ -115,11 +141,19 @@ const CartDrawer = ({
     const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
 
     if (shouldTriggerNavigation) {
+<<<<<<< HEAD
       const link = document.createElement("a");
       link.href = whatsappUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.style.display = "none";
+=======
+      const link = document.createElement('a');
+      link.href = whatsappUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.display = 'none';
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
       document.body.appendChild(link);
       link.click();
       setTimeout(() => {
@@ -129,8 +163,13 @@ const CartDrawer = ({
 
     const snapshot = {
       orderNumber,
+<<<<<<< HEAD
       customerName: customer?.name || "",
       email: customer?.email || "",
+=======
+      customerName: customer?.name || '',
+      email: customer?.email || '',
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
       total,
       itemCount: cartItems.reduce((sum, i) => sum + i.quantity, 0),
       createdAt: new Date().toLocaleDateString(),
@@ -143,6 +182,17 @@ const CartDrawer = ({
     setAppliedPromo(null);
     setPromoInput("");
     setCheckoutStep("confirmed");
+  };
+
+  const handleDirectWhatsAppOrder = () => {
+    setTimeout(() => {
+      finalizeOrder(null, false);
+    }, 150);
+  };
+
+  const handlePlaceOrder = (e) => {
+    e.preventDefault();
+    finalizeOrder(formData, true);
   };
 
   const handleDirectWhatsAppOrder = () => {
@@ -222,6 +272,7 @@ const CartDrawer = ({
                 Order #{orderSummary.orderNumber} Sent!
               </h3>
               <p className="text-[13.5px] text-[#372116]/85 mt-2">
+<<<<<<< HEAD
                 Thanks, {orderSummary.customerName || "friend"}! Your{" "}
                 {orderSummary.itemCount} Mello treat(s) ($
                 {orderSummary.total.toLocaleString("id-ID", {
@@ -229,6 +280,11 @@ const CartDrawer = ({
                   currency: "IDR",
                 })}
                 ) have been formatted for WhatsApp.
+=======
+                Thanks, {orderSummary.customerName || 'friend'}! Your{' '}
+                {orderSummary.itemCount} Mello treat(s) (${orderSummary.total.toFixed(2)})
+                have been formatted for WhatsApp.
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
               </p>
               {orderSummary.whatsappUrl && (
                 <div className="mt-5">
@@ -535,12 +591,20 @@ const CartDrawer = ({
               fullWidth
               icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
             >
+<<<<<<< HEAD
               {`ORDER VIA WHATSAPP · ${total.toLocaleString("id-ID", { style: "currency", currency: "IDR" })}`}
+=======
+              {`ORDER VIA WHATSAPP · $${total.toFixed(2)}`}
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
             </Button>
 
             <button
               type="button"
+<<<<<<< HEAD
               onClick={() => setCheckoutStep("checkout")}
+=======
+              onClick={() => setCheckoutStep('checkout')}
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
               className="w-full text-center text-[12px] font-semibold underline text-[#5C4334] hover:text-[#372116] transition-colors cursor-pointer py-0.5"
             >
               Add delivery details before ordering
@@ -556,7 +620,11 @@ const CartDrawer = ({
               fullWidth
               icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
             >
+<<<<<<< HEAD
               {`SEND ORDER TO WHATSAPP · ${total.toLocaleString("id-ID", { style: "currency", currency: "IDR" })}`}
+=======
+              {`SEND ORDER TO WHATSAPP · $${total.toFixed(2)}`}
+>>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
             </Button>
           </div>
         )}

@@ -179,7 +179,7 @@ const CartDrawer = ({
                 ? "Express Checkout"
                 : checkoutStep === "confirmed"
                   ? "Order Confirmed"
-                  : "Your Mello Bag"}
+                  : "Your Sweety Bag"}
             </h2>
             {checkoutStep === "cart" && (
               <p className="text-[12px] text-[#5C4334] mt-0.5 tabular-nums">
@@ -202,8 +202,8 @@ const CartDrawer = ({
           <div className="px-6 py-3 bg-[#F8E6CA] border-b border-[#372116]/10">
             <p className="text-[12px] font-semibold text-[#372116] tabular-nums">
               {amountRemaining === 0
-                ? "You unlocked free shipping!"
-                : `Add ${formatIdr(amountRemaining)} more for free shipping`}
+                ? "Anda telah mendapatkan pengiriman gratis!"
+                : `Tambah ${formatIdr(amountRemaining)} untuk pengiriman gratis`}
             </p>
             <div className="mt-2 h-2 w-full rounded-full bg-[#FFFDF9] border border-[#372116]/20 overflow-hidden">
               <div
@@ -270,9 +270,9 @@ const CartDrawer = ({
                   </span>
                 </div>
                 <div className="flex justify-between text-[#5C4334]">
-                  <span>Shipping</span>
+                  <span>Pengiriman</span>
                   <span className="tabular-nums">
-                    {shipping === 0 ? "Free" : formatIdr(shipping)}
+                    {shipping === 0 ? "Gratis" : formatIdr(shipping)}
                   </span>
                 </div>
                 <div className="flex justify-between font-extrabold text-[#372116] border-t border-[#372116]/10 pt-2">
@@ -283,7 +283,7 @@ const CartDrawer = ({
 
               <div>
                 <label className="block text-[12px] font-bold text-[#372116] mb-1.5">
-                  Full Name
+                  Nama Lengkap
                 </label>
                 <input
                   required
@@ -299,7 +299,7 @@ const CartDrawer = ({
 
               <div>
                 <label className="block text-[12px] font-bold text-[#372116] mb-1.5">
-                  Email Address
+                  Email Anda
                 </label>
                 <input
                   required
@@ -315,7 +315,7 @@ const CartDrawer = ({
 
               <div>
                 <label className="block text-[12px] font-bold text-[#372116] mb-1.5">
-                  Delivery Address
+                  Alamat Pengiriman
                 </label>
                 <textarea
                   required
@@ -334,16 +334,16 @@ const CartDrawer = ({
                 onClick={() => setCheckoutStep("cart")}
                 className="text-[12.5px] font-semibold underline text-[#5C4334] hover:text-[#372116] cursor-pointer"
               >
-                ← Return to bag
+                ← Kembali ke keranjang
               </button>
             </form>
           ) : cartItems.length === 0 ? (
             <div className="py-12 text-center">
               <p className="text-[17px] font-extrabold text-[#372116]">
-                Your chocolate bag is empty.
+                Keranjangmu masih kosong
               </p>
               <p className="text-[13.5px] text-[#5C4334] mt-1.5 max-w-[260px] mx-auto">
-                Add a bar or try the Sweety Mix 4-flavor box to start your break.
+                Tambahkan bar atau coba box Sweety Mix 4-flavor box untuk mulai break.
               </p>
               <div className="mt-6">
                 <Button onClick={() => onAddToCart(MELLO_MIX_PRODUCT, 1)}>
@@ -380,7 +380,7 @@ const CartDrawer = ({
                         onClick={() => onRemoveItem(product.id)}
                         className="text-[11.5px] font-semibold text-[#965B38] hover:text-[#372116] cursor-pointer"
                       >
-                        Remove
+                        Hapus
                       </button>
                     </div>
 
@@ -483,9 +483,9 @@ const CartDrawer = ({
                 </div>
               )}
               <div className="flex justify-between text-[#5C4334]">
-                <span>Shipping</span>
+                <span>Pengiriman</span>
                 <span className="tabular-nums">
-                  {shipping === 0 ? "Free" : formatIdr(shipping)}
+                  {shipping === 0 ? "Gratis" : formatIdr(shipping)}
                 </span>
               </div>
               <div className="flex justify-between text-[15px] font-extrabold text-[#372116] pt-1">
@@ -502,7 +502,7 @@ const CartDrawer = ({
               fullWidth
               icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
             >
-              {`ORDER VIA WHATSAPP · ${formatIdr(total)}`}
+              {`PESAN VIA WHATSAPP · ${formatIdr(total)}`}
             </Button>
 
             <button
@@ -510,7 +510,7 @@ const CartDrawer = ({
               onClick={() => setCheckoutStep("checkout")}
               className="w-full text-center text-[12px] font-semibold underline text-[#5C4334] hover:text-[#372116] transition-colors cursor-pointer py-0.5"
             >
-              Add delivery details before ordering
+              Tambahkan detail pengiriman sebelum memesan
             </button>
           </div>
         )}

@@ -1,16 +1,8 @@
-<<<<<<< HEAD
 import { useState } from "react";
 import { PRODUCTS } from "../../data/melloData";
 import { buildWhatsAppUrl } from "../../utils/whatsapp";
 import Button from "../Elements/Button/Button";
 import { CloseIcon, WhatsAppIcon } from "../Elements/MelloIcons";
-=======
-import { useState } from 'react';
-import { PRODUCTS } from '../../data/melloData';
-import { buildWhatsAppUrl } from '../../utils/whatsapp';
-import Button from '../Elements/Button/Button';
-import { CloseIcon, WhatsAppIcon } from '../Elements/MelloIcons';
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
 
 const MOOD_OPTIONS = [
   {
@@ -34,6 +26,12 @@ const MOOD_OPTIONS = [
     productId: "matcha",
   },
 ];
+
+const formatIdr = (amount) =>
+  amount.toLocaleString("id-ID", {
+    style: "currency",
+    currency: "IDR",
+  });
 
 export const FlavorFinderModal = ({
   isOpen,
@@ -136,7 +134,7 @@ export const FlavorFinderModal = ({
               onClose();
             }}
           >
-            {`ADD ${matchedProduct.name} (${(matchedProduct.price).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })})`}
+            {`ADD ${matchedProduct.name} (${formatIdr(matchedProduct.price)})`}
           </Button>
         </div>
       </div>
@@ -170,7 +168,7 @@ export const AccountModal = ({
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#965B38]">
-               Sweety Side Member
+              Sweety Side Member
             </p>
             <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.02em] text-[#372116]">
               Rasa Favorit & Pesanan
@@ -247,7 +245,7 @@ export const AccountModal = ({
                     </span>
                   </div>
                   <span className="font-bold text-[#372116] tabular-nums">
-                    {(ord.total).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}
+                    {formatIdr(ord.total)}
                   </span>
                 </div>
               ))}
@@ -431,17 +429,11 @@ export const InfoModal = ({ topic, onClose }) => {
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-<<<<<<< HEAD
           {topic === "contact" && (
             <Button
               href={buildWhatsAppUrl(
                 "Hi MELLO! I have a question about an order.",
               )}
-=======
-          {topic === 'contact' && (
-            <Button
-              href={buildWhatsAppUrl('Hi MELLO! I have a question about an order.')}
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
               target="_blank"
               rel="noopener noreferrer"
               icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
@@ -449,11 +441,7 @@ export const InfoModal = ({ topic, onClose }) => {
               CHAT ON WHATSAPP
             </Button>
           )}
-<<<<<<< HEAD
           <Button onClick={onClose} showArrow={topic !== "contact"}>
-=======
-          <Button onClick={onClose} showArrow={topic !== 'contact'}>
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
             GOT IT
           </Button>
         </div>

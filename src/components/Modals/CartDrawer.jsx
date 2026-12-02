@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import { MELLO_MIX_PRODUCT } from "../../data/melloData";
 import {
@@ -7,18 +6,14 @@ import {
 } from "../../utils/whatsapp";
 import Button from "../Elements/Button/Button";
 import { CloseIcon, WhatsAppIcon } from "../Elements/MelloIcons";
-=======
-import { useEffect, useState } from 'react';
-import { MELLO_MIX_PRODUCT } from '../../data/melloData';
-import {
-  buildWhatsAppOrderMessage,
-  buildWhatsAppUrl,
-} from '../../utils/whatsapp';
-import Button from '../Elements/Button/Button';
-import { CloseIcon, WhatsAppIcon } from '../Elements/MelloIcons';
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
 
 const FREE_SHIPPING_THRESHOLD = 50000;
+
+const formatIdr = (amount) =>
+  amount.toLocaleString("id-ID", {
+    style: "currency",
+    currency: "IDR",
+  });
 
 const CartDrawer = ({
   isOpen,
@@ -62,6 +57,7 @@ const CartDrawer = ({
 
   if (!isOpen) return null;
 
+  const itemCount = cartItems.reduce((sum, entry) => sum + entry.quantity, 0);
   const subtotal = cartItems.reduce(
     (sum, entry) => sum + entry.product.price * entry.quantity,
     0,
@@ -100,21 +96,6 @@ const CartDrawer = ({
   });
   const directWhatsAppUrl = buildWhatsAppUrl(directWhatsAppMessage);
 
-  const hasCustomerDetails = Boolean(
-    formData.name.trim() || formData.email.trim() || formData.address.trim()
-  );
-
-  const directWhatsAppMessage = buildWhatsAppOrderMessage({
-    cartItems,
-    subtotal,
-    discount,
-    appliedPromo,
-    shipping,
-    total,
-    customer: hasCustomerDetails ? formData : null,
-  });
-  const directWhatsAppUrl = buildWhatsAppUrl(directWhatsAppMessage);
-
   const handleApplyPromo = (e) => {
     e.preventDefault();
     const code = promoInput.trim().toUpperCase();
@@ -140,64 +121,36 @@ const CartDrawer = ({
     });
     const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
 
-    if (shouldTriggerNavigation) {
-<<<<<<< HEAD
+    const summary = {
+      orderNumber,
+      customerName: customer?.name?.trim() || "",
+      itemCount,
+      total,
+      whatsappUrl,
+    };
+
+    setOrderSummary(summary);
+    setCheckoutStep("confirmed");
+    onOrderPlaced?.(summary);
+    onClearCart?.();
+
+    if (shouldTriggerNavigation && whatsappUrl) {
       const link = document.createElement("a");
       link.href = whatsappUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.style.display = "none";
-=======
-      const link = document.createElement('a');
-      link.href = whatsappUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.style.display = 'none';
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
       document.body.appendChild(link);
       link.click();
       setTimeout(() => {
         link.remove();
       }, 150);
     }
-
-    const snapshot = {
-      orderNumber,
-<<<<<<< HEAD
-      customerName: customer?.name || "",
-      email: customer?.email || "",
-=======
-      customerName: customer?.name || '',
-      email: customer?.email || '',
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
-      total,
-      itemCount: cartItems.reduce((sum, i) => sum + i.quantity, 0),
-      createdAt: new Date().toLocaleDateString(),
-      whatsappUrl,
-      whatsappMessage,
-    };
-    setOrderSummary(snapshot);
-    onOrderPlaced?.(snapshot);
-    onClearCart();
-    setAppliedPromo(null);
-    setPromoInput("");
-    setCheckoutStep("confirmed");
   };
 
   const handleDirectWhatsAppOrder = () => {
     setTimeout(() => {
-      finalizeOrder(null, false);
-    }, 150);
-  };
-
-  const handlePlaceOrder = (e) => {
-    e.preventDefault();
-    finalizeOrder(formData, true);
-  };
-
-  const handleDirectWhatsAppOrder = () => {
-    setTimeout(() => {
-      finalizeOrder(null, false);
+      finalizeOrder(hasCustomerDetails ? formData : null, false);
     }, 150);
   };
 
@@ -230,7 +183,7 @@ const CartDrawer = ({
             </h2>
             {checkoutStep === "cart" && (
               <p className="text-[12px] text-[#5C4334] mt-0.5 tabular-nums">
-                {cartItems.reduce((s, i) => s + i.quantity, 0)} item(s)
+                {itemCount} item(s)
               </p>
             )}
           </div>
@@ -250,7 +203,7 @@ const CartDrawer = ({
             <p className="text-[12px] font-semibold text-[#372116] tabular-nums">
               {amountRemaining === 0
                 ? "You unlocked free shipping!"
-                : `Add ${amountRemaining.toLocaleString("id-ID", { style: "currency", currency: "IDR" })} more for free shipping`}
+                : `Add ${formatIdr(amountRemaining)} more for free shipping`}
             </p>
             <div className="mt-2 h-2 w-full rounded-full bg-[#FFFDF9] border border-[#372116]/20 overflow-hidden">
               <div
@@ -272,19 +225,10 @@ const CartDrawer = ({
                 Order #{orderSummary.orderNumber} Sent!
               </h3>
               <p className="text-[13.5px] text-[#372116]/85 mt-2">
-<<<<<<< HEAD
                 Thanks, {orderSummary.customerName || "friend"}! Your{" "}
-                {orderSummary.itemCount} Mello treat(s) ($
-                {orderSummary.total.toLocaleString("id-ID", {
-                  style: "currency",
-                  currency: "IDR",
-                })}
-                ) have been formatted for WhatsApp.
-=======
-                Thanks, {orderSummary.customerName || 'friend'}! Your{' '}
-                {orderSummary.itemCount} Mello treat(s) (${orderSummary.total.toFixed(2)})
-                have been formatted for WhatsApp.
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
+                {orderSummary.itemCount} Mello treat(s) (
+                {formatIdr(orderSummary.total)}) have been formatted for
+                WhatsApp.
               </p>
               {orderSummary.whatsappUrl && (
                 <div className="mt-5">
@@ -320,32 +264,20 @@ const CartDrawer = ({
             >
               <div className="rounded-[16px] border border-[#372116]/20 bg-[#FFFDF9] p-4 space-y-2 text-[13px]">
                 <div className="flex justify-between font-semibold text-[#372116]">
-                  <span>
-                    Items ({cartItems.reduce((s, i) => s + i.quantity, 0)})
-                  </span>
+                  <span>Items ({itemCount})</span>
                   <span className="tabular-nums">
-                    {discountedSubtotal.toLocaleString("id-ID", {
-                      style: "currency",
-                      currency: "IDR",
-                    })}
+                    {formatIdr(discountedSubtotal)}
                   </span>
                 </div>
                 <div className="flex justify-between text-[#5C4334]">
                   <span>Shipping</span>
                   <span className="tabular-nums">
-                    {shipping === 0
-                      ? "Free"
-                      : `${shipping.toLocaleString("id-ID", { style: "currency", currency: "IDR" })}`}
+                    {shipping === 0 ? "Free" : formatIdr(shipping)}
                   </span>
                 </div>
                 <div className="flex justify-between font-extrabold text-[#372116] border-t border-[#372116]/10 pt-2">
                   <span>Total</span>
-                  <span className="tabular-nums">
-                    {total.toLocaleString("id-ID", {
-                      style: "currency",
-                      currency: "IDR",
-                    })}
-                  </span>
+                  <span className="tabular-nums">{formatIdr(total)}</span>
                 </div>
               </div>
 
@@ -411,11 +343,11 @@ const CartDrawer = ({
                 Your chocolate bag is empty.
               </p>
               <p className="text-[13.5px] text-[#5C4334] mt-1.5 max-w-[260px] mx-auto">
-                Add a bar or try the Mello Mix 4-flavor box to start your break.
+                Add a bar or try the Sweety Mix 4-flavor box to start your break.
               </p>
               <div className="mt-6">
                 <Button onClick={() => onAddToCart(MELLO_MIX_PRODUCT, 1)}>
-                  ADD SWEETY MIX ({MELLO_MIX_PRODUCT.price.toLocaleString("id-ID", { style: "currency", currency: "IDR" })})
+                  ADD SWEETY MIX ({formatIdr(MELLO_MIX_PRODUCT.price)})
                 </Button>
               </div>
             </div>
@@ -476,10 +408,7 @@ const CartDrawer = ({
                       </div>
 
                       <span className="text-[14px] font-extrabold text-[#372116] tabular-nums">
-                        {(product.price * quantity).toLocaleString("id-ID", {
-                          style: "currency",
-                          currency: "IDR",
-                        })}
+                        {formatIdr(product.price * quantity)}
                       </span>
                     </div>
                   </div>
@@ -491,10 +420,10 @@ const CartDrawer = ({
                 <div className="rounded-[16px] border border-dashed border-[#372116]/40 bg-[#C9BCFF]/35 p-3.5 flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-[12.5px] font-extrabold text-[#372116]">
-                      Add the Mello Mix Box
+                      Add the Sweey Mix bundle
                     </p>
                     <p className="text-[11.5px] text-[#5C4334]">
-                      Pesan paket semua rasa gratis 1 rasa favoritmu. 
+                      Pesan paket semua rasa gratis 1 rasa favoritmu.
                     </p>
                   </div>
                   <button
@@ -545,41 +474,23 @@ const CartDrawer = ({
             <div className="space-y-1 text-[13px]">
               <div className="flex justify-between text-[#5C4334]">
                 <span>Subtotal</span>
-                <span className="tabular-nums">
-                  {subtotal.toLocaleString("id-ID", {
-                    style: "currency",
-                    currency: "IDR",
-                  })}
-                </span>
+                <span className="tabular-nums">{formatIdr(subtotal)}</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-[#965B38] font-semibold">
                   <span>Discount (10%)</span>
-                  <span className="tabular-nums">
-                    -
-                    {discount.toLocaleString("id-ID", {
-                      style: "currency",
-                      currency: "IDR",
-                    })}
-                  </span>
+                  <span className="tabular-nums">-{formatIdr(discount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-[#5C4334]">
                 <span>Shipping</span>
                 <span className="tabular-nums">
-                  {shipping === 0
-                    ? "Free"
-                    : `${shipping.toLocaleString("id-ID", { style: "currency", currency: "IDR" })}`}
+                  {shipping === 0 ? "Free" : formatIdr(shipping)}
                 </span>
               </div>
               <div className="flex justify-between text-[15px] font-extrabold text-[#372116] pt-1">
                 <span>Total</span>
-                <span className="tabular-nums">
-                  {total.toLocaleString("id-ID", {
-                    style: "currency",
-                    currency: "IDR",
-                  })}
-                </span>
+                <span className="tabular-nums">{formatIdr(total)}</span>
               </div>
             </div>
 
@@ -591,20 +502,12 @@ const CartDrawer = ({
               fullWidth
               icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
             >
-<<<<<<< HEAD
-              {`ORDER VIA WHATSAPP · ${total.toLocaleString("id-ID", { style: "currency", currency: "IDR" })}`}
-=======
-              {`ORDER VIA WHATSAPP · $${total.toFixed(2)}`}
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
+              {`ORDER VIA WHATSAPP · ${formatIdr(total)}`}
             </Button>
 
             <button
               type="button"
-<<<<<<< HEAD
               onClick={() => setCheckoutStep("checkout")}
-=======
-              onClick={() => setCheckoutStep('checkout')}
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
               className="w-full text-center text-[12px] font-semibold underline text-[#5C4334] hover:text-[#372116] transition-colors cursor-pointer py-0.5"
             >
               Add delivery details before ordering
@@ -620,11 +523,7 @@ const CartDrawer = ({
               fullWidth
               icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
             >
-<<<<<<< HEAD
-              {`SEND ORDER TO WHATSAPP · ${total.toLocaleString("id-ID", { style: "currency", currency: "IDR" })}`}
-=======
-              {`SEND ORDER TO WHATSAPP · $${total.toFixed(2)}`}
->>>>>>> eb062439ab442098f0b7c539ea6de7e6efe01229
+              {`SEND ORDER TO WHATSAPP · ${formatIdr(total)}`}
             </Button>
           </div>
         )}

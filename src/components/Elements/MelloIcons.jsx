@@ -36,7 +36,7 @@ export const ChocoLogoMark = ({ className = 'w-6 h-6', tone = 'milk' }) => {
     //   />
     // </svg>
         <img
-      src="/public/assets/sweety-side/sweety-side.webp"
+      src="/assets/sweety-side/sweety-side.webp"
       alt="Logo Sweety Side"
       aria-hidden="true"
       className={className}
@@ -61,7 +61,7 @@ export const ChocoMiniIcon = ({ className = 'w-4 h-4' }) => (
   //   <rect x="6.8" y="6.5" width="10.8" height="11.5" rx="1.2" fill="#A0603C" opacity="0.6" />
   // </svg>
     <img
-      src="/public/assets/sweety-side/sweety-side.webp"
+      src="/assets/sweety-side/sweety-side.webp"
       alt="Logo Sweety Side"
       aria-hidden="true"
       className={className}

@@ -48,7 +48,7 @@ const HeroSection = ({ onShopChocolate, onFindFlavor }) => {
         <div className="flex justify-center md:justify-end animate-hero-fade-up [animation-delay:180ms]">
           <div className="relative w-full max-w-[475px] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.015]">
             <img
-              src="/public/assets/sweety-side/hero-image.webp"
+              src="/assets/sweety-side/hero-image.webp"
               alt="MELLO chocolate bars: Berry Bliss, Milk Melt, Caramel Crunch, and Midnight Salt with fresh strawberries, caramel, crispy rice, and sea salt"
               referrerPolicy="no-referrer"
               loading="lazy"

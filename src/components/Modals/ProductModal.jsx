@@ -91,13 +91,13 @@ const ProductModal = ({
 
             <div className="mt-2 flex items-baseline gap-2.5">
               <span className="text-[19px] sm:text-[20px] font-extrabold text-[#372116] tabular-nums">
-                ${product.price.toFixed(2)}
+                {(product.price).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}
               </span>
-              {product.compareAtPrice && (
+              {/* {product.compareAtPrice && (
                 <span className="text-[14px] text-[#967D6C] line-through tabular-nums">
-                  ${product.compareAtPrice.toFixed(2)}
+                  {(product.compareAtPrice).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}
                 </span>
-              )}
+              )} */}
             </div>
 
             <p className="mt-3 text-[14px] font-bold text-[#372116]">{product.tagline}</p>
@@ -118,7 +118,7 @@ const ProductModal = ({
             {/* Ingredients & Allergens */}
             <div className="mt-4 rounded-[14px] bg-[#FFF6E8] border border-[#372116]/15 p-3.5 text-[12px] leading-[1.5] text-[#5C4334]">
               <p>
-                <strong className="text-[#372116]">Ingredients:</strong>{' '}
+                <strong className="text-[#372116]">Komposisi:</strong>{' '}
                 {product.ingredients}
               </p>
               <p className="mt-1">
@@ -160,7 +160,7 @@ const ProductModal = ({
               <Button fullWidth showArrow={!justAdded} onClick={handleAdd}>
                 {justAdded
                   ? 'ADDED TO BAG ✓'
-                  : `ADD TO CART · $${(product.price * quantity).toFixed(2)}`}
+                  : `ADD TO CART · ${(product.price * quantity).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}`}
               </Button>
             </div>
           </div>

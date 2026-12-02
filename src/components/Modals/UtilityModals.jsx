@@ -1,32 +1,38 @@
-import { useState } from 'react';
-import { PRODUCTS } from '../../data/melloData';
-import Button from '../Elements/Button/Button';
-import { CloseIcon } from '../Elements/MelloIcons';
+import { useState } from "react";
+import { PRODUCTS } from "../../data/melloData";
+import { buildWhatsAppUrl } from "../../utils/whatsapp";
+import Button from "../Elements/Button/Button";
+import { CloseIcon, WhatsAppIcon } from "../Elements/MelloIcons";
 
 const MOOD_OPTIONS = [
   {
-    id: 'smooth',
-    label: 'Smooth, creamy, and comforting',
-    productId: 'milk-melt',
+    id: "smooth",
+    label: "Smooth, creamy, and crisp bite",
+    productId: "cookies-and-cream",
   },
   {
-    id: 'crunch',
-    label: 'Golden caramel with a crisp bite',
-    productId: 'caramel-crunch',
+    id: "crunch",
+    label: "chocolatey with a crunch",
+    productId: "choco-thunder",
   },
   {
-    id: 'fruity',
-    label: 'Rich dark chocolate + tangy berries',
-    productId: 'berry-bliss',
+    id: "fruity",
+    label: "sweet and fruity with a hint of tanginess",
+    productId: "red-velvet",
   },
   {
-    id: 'bold',
-    label: 'Deep cocoa with flaky sea salt',
-    productId: 'midnight-salt',
+    id: "bold",
+    label: "matcha with a bold, earthy flavor",
+    productId: "matcha",
   },
 ];
 
-export const FlavorFinderModal = ({ isOpen, onClose, onAddToCart, onSelectProduct }) => {
+export const FlavorFinderModal = ({
+  isOpen,
+  onClose,
+  onAddToCart,
+  onSelectProduct,
+}) => {
   const [selectedMood, setSelectedMood] = useState(MOOD_OPTIONS[0]);
 
   if (!isOpen) return null;
@@ -75,8 +81,8 @@ export const FlavorFinderModal = ({ isOpen, onClose, onAddToCart, onSelectProduc
                 onClick={() => setSelectedMood(option)}
                 className={`w-full text-left px-4 py-3 rounded-[14px] border text-[13.5px] font-bold transition-all duration-150 cursor-pointer ${
                   active
-                    ? 'bg-[#FFE265] border-[#372116] shadow-[3px_3px_0_#372116]'
-                    : 'bg-[#FFFDF9] border-[#372116]/25 hover:border-[#372116]'
+                    ? "bg-[#FFE265] border-[#372116] shadow-[3px_3px_0_#372116]"
+                    : "bg-[#FFFDF9] border-[#372116]/25 hover:border-[#372116]"
                 }`}
               >
                 {option.label}
@@ -122,7 +128,7 @@ export const FlavorFinderModal = ({ isOpen, onClose, onAddToCart, onSelectProduc
               onClose();
             }}
           >
-            {`ADD ${matchedProduct.name} ($${matchedProduct.price.toFixed(2)})`}
+            {`ADD ${matchedProduct.name} (${(matchedProduct.price).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })})`}
           </Button>
         </div>
       </div>
@@ -156,10 +162,10 @@ export const AccountModal = ({
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#965B38]">
-              Mello Club
+               Sweety Side Member
             </p>
             <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.02em] text-[#372116]">
-              Saved Flavors & Orders
+              Rasa Favorit & Pesanan
             </h3>
           </div>
           <button
@@ -174,11 +180,12 @@ export const AccountModal = ({
 
         <div className="mt-5">
           <h4 className="text-[12px] font-bold uppercase tracking-[0.05em] text-[#372116] mb-2.5">
-            Saved Flavors ({favoriteProducts.length})
+            Rasa Favorit ({favoriteProducts.length})
           </h4>
           {favoriteProducts.length === 0 ? (
             <p className="text-[13px] text-[#5C4334] rounded-[14px] border border-[#372116]/15 bg-[#FFFDF9] p-3.5">
-              Tap &ldquo;Save&rdquo; on any flavor card to keep your favorites handy here.
+              Tap &ldquo;Save&rdquo; on any flavor card to keep your favorites
+              handy here.
             </p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -209,11 +216,12 @@ export const AccountModal = ({
 
         <div className="mt-5">
           <h4 className="text-[12px] font-bold uppercase tracking-[0.05em] text-[#372116] mb-2.5">
-            Recent Orders ({orders.length})
+            Riwayat Pesanan ({orders.length})
           </h4>
           {orders.length === 0 ? (
             <p className="text-[13px] text-[#5C4334] rounded-[14px] border border-[#372116]/15 bg-[#FFFDF9] p-3.5">
-              No orders placed yet. Try code <strong>MELLO10</strong> at checkout!
+              No orders placed yet. Try code <strong>MELLO10</strong> at
+              checkout!
             </p>
           ) : (
             <div className="space-y-2 max-h-40 overflow-y-auto">
@@ -231,7 +239,7 @@ export const AccountModal = ({
                     </span>
                   </div>
                   <span className="font-bold text-[#372116] tabular-nums">
-                    ${ord.total.toFixed(2)}
+                    {(ord.total).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}
                   </span>
                 </div>
               ))}
@@ -244,7 +252,7 @@ export const AccountModal = ({
 };
 
 export const ShareMomentModal = ({ isOpen, onClose }) => {
-  const [caption, setCaption] = useState('');
+  const [caption, setCaption] = useState("");
   const [flavor, setFlavor] = useState(PRODUCTS[0].displayName);
   const [submitted, setSubmitted] = useState(false);
 
@@ -257,7 +265,7 @@ export const ShareMomentModal = ({ isOpen, onClose }) => {
 
   const resetAndClose = () => {
     setSubmitted(false);
-    setCaption('');
+    setCaption("");
     onClose();
   };
 
@@ -276,10 +284,10 @@ export const ShareMomentModal = ({ isOpen, onClose }) => {
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#965B38]">
-              #MelloMoment
+              #SweetyMoment
             </p>
             <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.02em] text-[#372116]">
-              Share where you unwrap Mello.
+              Share where you unwrap Sweety Side Member.
             </h3>
           </div>
           <button
@@ -336,7 +344,7 @@ export const ShareMomentModal = ({ isOpen, onClose }) => {
               />
             </div>
             <Button type="submit" fullWidth>
-              POST #MELLOMOMENT
+              POST #SweetyMoment
             </Button>
           </form>
         )}
@@ -350,29 +358,29 @@ export const InfoModal = ({ topic, onClose }) => {
 
   const contentMap = {
     story: {
-      eyebrow: 'OUR CRAFT',
-      title: 'Small-batch joy in every square.',
-      body: 'Every MELLO bar starts with ethically sourced single-origin cacao blended slowly for a clean snap and creamy melt. We wrap each flavor in bold, cheerful colors because great chocolate belongs on your desk, in your picnic basket, and at the center of your coffee table.',
+      eyebrow: "OUR CRAFT",
+      title: "Small-batch joy in every square.",
+      body: "Every MELLO bar starts with ethically sourced single-origin cacao blended slowly for a clean snap and creamy melt. We wrap each flavor in bold, cheerful colors because great chocolate belongs on your desk, in your picnic basket, and at the center of your coffee table.",
     },
     contact: {
-      eyebrow: 'SAY HELLO',
-      title: 'Contact MELLO',
-      body: 'Questions about wholesale, gifting boxes, or allergen details? Write to us anytime at hello@mello.chocolate — we reply within one business day.',
+      eyebrow: "SAY HELLO",
+      title: "Contact Sweety",
+      body: "Questions about wholesale, gifting boxes, or allergen details? Write to us anytime at hello@sweety.side — we reply within one business day.",
     },
     instagram: {
-      eyebrow: 'FOLLOW ALONG',
-      title: '@mello.chocolate',
-      body: 'Tag #MelloMoment on Instagram to share your desk-drawer discoveries and after-dinner squares.',
+      eyebrow: "FOLLOW ALONG",
+      title: "@sweety.side",
+      body: "Tag #SweetySideMoment on Instagram to share your desk-drawer discoveries and after-dinner squares.",
     },
     privacy: {
-      eyebrow: 'PRIVACY',
-      title: 'Your data stays sweet and simple.',
-      body: 'This portfolio storefront stores your cart and saved flavors locally in your browser so your selections stay intact while you browse.',
+      eyebrow: "PRIVACY",
+      title: "Your data stays sweet and simple.",
+      body: "This portfolio storefront stores your cart and saved flavors locally in your browser so your selections stay intact while you browse.",
     },
     terms: {
-      eyebrow: 'TERMS',
-      title: 'Fictional Brand Concept',
-      body: 'MELLO is a portfolio concept chocolate brand created for design and interactive storefront demonstration.',
+      eyebrow: "TERMS",
+      title: "Fictional Brand Concept",
+      body: "Sweety Side is a portfolio concept chocolate brand created for design and interactive storefront demonstration.",
     },
   };
 
@@ -410,10 +418,26 @@ export const InfoModal = ({ topic, onClose }) => {
           </button>
         </div>
 
-        <p className="mt-4 text-[14px] leading-[1.6] text-[#5C4334]">{info.body}</p>
+        <p className="mt-4 text-[14px] leading-[1.6] text-[#5C4334]">
+          {info.body}
+        </p>
 
-        <div className="mt-6">
-          <Button onClick={onClose}>GOT IT</Button>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          {topic === "contact" && (
+            <Button
+              href={buildWhatsAppUrl(
+                "Hi MELLO! I have a question about an order.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              icon={<WhatsAppIcon className="w-4 h-4 shrink-0" />}
+            >
+              CHAT ON WHATSAPP
+            </Button>
+          )}
+          <Button onClick={onClose} showArrow={topic !== "contact"}>
+            GOT IT
+          </Button>
         </div>
       </div>
     </div>

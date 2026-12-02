@@ -34,6 +34,7 @@ const ProductGridSection = ({ onSelectProduct, onQuickAdd }) => {
                       src={product.image}
                       alt={`${product.displayName} chocolate bar`}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
                       className="w-full h-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
 
@@ -48,7 +49,7 @@ const ProductGridSection = ({ onSelectProduct, onQuickAdd }) => {
                           : 'bg-[#FFFDF9]/95 text-[#372116] opacity-95 md:opacity-0 md:translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 hover:bg-[#FFE265] active:scale-95'
                       }`}
                     >
-                      {isAdded ? 'Added ✓' : `+ Add $${product.price.toFixed(2)}`}
+                      {isAdded ? 'Added ✓' : `+ Add ${product.price.toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}`}
                     </button>
                   </div>
 
@@ -61,7 +62,7 @@ const ProductGridSection = ({ onSelectProduct, onQuickAdd }) => {
                       {product.tagline}
                     </p>
                     <p className="mt-2 text-[12.5px] leading-[1.52] text-[#5C4334]">
-                      {product.description}
+                      {(product.description).substring(0, 90)}...
                     </p>
                   </div>
                 </div>

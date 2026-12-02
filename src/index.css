@@ -10,6 +10,18 @@
   --color-tangerine: #FF9257;
   --color-berry: #FF87AB;
   --color-lavender: #C9BCFF;
+
+    /* color theme */
+  --color-primary: #8ECAE6;
+  --color-secondary: #FFC8DD;
+  --color-btn: #F4A6C1;
+  --color-bg-custom: #FFF8FA;
+  --color-text-custom: #536779;
+
+  /* font theme */
+  --font-caveat: "Caveat", serif;
+  --font-chewy: "Chewy", cursive;
+  --font-fredoka: "Fredoka", sans-serif;
 }
 
 @layer base {
@@ -85,13 +97,43 @@
   animation: drawer-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@keyframes page-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-page-fade-in {
+  animation: page-fade-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-fade-up {
+  animation: hero-fade-up 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-mello-marquee {
     animation: none;
   }
   .animate-badge-pop,
   .animate-modal-in,
-  .animate-drawer-in {
+  .animate-drawer-in,
+  .animate-page-fade-in,
+  .animate-hero-fade-up {
     animation: none;
   }
 }

@@ -1,5 +1,5 @@
-import Button from '../Elements/Button/Button';
-import { ChocoMiniIcon } from '../Elements/MelloIcons';
+import Button from "../Elements/Button/Button";
+import { ChocoMiniIcon } from "../Elements/MelloIcons";
 
 const OurStorySection = ({ onOpenStoryModal }) => {
   return (
@@ -8,8 +8,8 @@ const OurStorySection = ({ onOpenStoryModal }) => {
         {/* Left Image */}
         <div className="overflow-hidden rounded-[24px]">
           <img
-            src="/assets/mello/story-stack.png"
-            alt="Stacked MELLO chocolate bars showing Caramel Crunch, Berry Bliss, Milk Melt, and Midnight Salt"
+            src="/assets/sweety-side/our-story-image.webp"
+            alt="Gabin es krim Sweety Side dengan berbagai varian rasa"
             referrerPolicy="no-referrer"
             className="w-full h-auto object-cover transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
           />
@@ -19,34 +19,37 @@ const OurStorySection = ({ onOpenStoryModal }) => {
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#372116] bg-[#F8E6CA] px-3.5 py-1.5 text-[10.5px] font-bold tracking-[0.06em] uppercase text-[#372116]">
             <ChocoMiniIcon className="w-3.5 h-3.5" />
-            <span>HELLO, WE&apos;RE MELLO.</span>
+            <span>HAI, KAMI SWEETY SIDE!</span>
           </div>
 
           <h2 className="mt-5 text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#372116]">
-            Serious about chocolate. Playful about everything else.
+            Serius soal rasa, ceria dalam setiap gigitan.
           </h2>
 
           <div className="mt-5 space-y-4 text-[14.5px] leading-[1.6] text-[#5C4334] max-w-[465px]">
             <p>
-              We started with a simple idea: everyday chocolate should still feel like
-              something to look forward to.
+              Semuanya berawal dari ide sederhana: menghadirkan camilan yang
+              bisa membuat momen sehari-hari terasa lebih istimewa.
             </p>
+
             <p>
-              So we imagined a collection full of comforting classics, playful
-              combinations, and wrappers as cheerful as what&apos;s inside.
+              Kami memadukan renyahnya biskuit gabin dengan lembutnya es krim
+              dalam berbagai varian rasa. Dari rasa klasik hingga kombinasi
+              unik, setiap gigitan punya cerita manisnya sendiri.
             </p>
+
             <p>
-              For the five-minute pause. The after-dinner square. The &ldquo;thought you
-              might like this&rdquo; gift.
+              Untuk teman bersantai, pencuci mulut setelah makan, atau sekadar
+              berbagi kebahagiaan dengan orang tersayang.
             </p>
           </div>
 
           <p className="mt-5 text-[16px] font-extrabold tracking-[-0.01em] text-[#965B38]">
-            A little Mello goes a long way.
+            Satu gigitan kecil, sejuta rasa bahagia.
           </p>
 
           <div className="mt-6">
-            <Button onClick={onOpenStoryModal}>OUR STORY</Button>
+            <Button onClick={onOpenStoryModal}>CERITA KAMI</Button>
           </div>
         </div>
       </div>

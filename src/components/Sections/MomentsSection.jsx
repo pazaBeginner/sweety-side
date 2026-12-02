@@ -6,20 +6,20 @@ const MomentsSection = ({ onShareMoment, onSelectProduct }) => {
     <section className="bg-[#FFF6E8] py-16 md:py-20">
       <div className="max-w-[1200px] mx-auto px-6 md:px-10">
         {/* Top Row */}
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
+        <div className="flex flex-col md:items-start justify-between gap-6">
           <h2 className="text-[clamp(2rem,3.7vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#372116]">
-            Good chocolate.
+            Good gabin.
             <br />
             Great little moments.
           </h2>
 
-          <div className="max-w-[390px]">
-            <p className="text-[14px] leading-[1.58] text-[#5C4334]">
+          <div className="max-w-[500px]">
+            <p className=" md:text-[21px] sm:text-[14px] leading-[1.58] text-[#5C4334]">
               Desk-drawer discoveries. Picnic-table favorites. One more square before the
-              credits. Show us where you make time for Mello.
+              credits. Show us where you make time for Sweety.
             </p>
             <div className="mt-5">
-              <Button onClick={onShareMoment}>SHARE YOUR MELLO MOMENT</Button>
+              <Button onClick={onShareMoment}>SHARE YOUR SWEETY MOMENT</Button>
             </div>
           </div>
         </div>

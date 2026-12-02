@@ -21,13 +21,13 @@ const MelloMixLavenderBanner = ({ onShopMix, onExploreIndividual }) => {
             </h2>
 
             <p className="mt-4 text-[14.5px] md:text-[15.5px] leading-[1.6] text-[#372116]/85 max-w-[400px]">
-              Creamy, crunchy, fruity, or a little salty? Bring home the Mello Mix and
+              Creamy, crunchy, fruity, or a little salty? Bring home the Sweety Mix and
               find your favorite square.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-6">
               <Button onClick={() => onShopMix(MELLO_MIX_PRODUCT)}>
-                SHOP THE MELLO MIX
+                SHOP THE Sweety MIX
               </Button>
 
               <button
@@ -46,6 +46,7 @@ const MelloMixLavenderBanner = ({ onShopMix, onExploreIndividual }) => {
               src={MELLO_MIX_PRODUCT.image}
               alt="MELLO MIX box flat-lay with Milk Melt, Caramel Crunch, Berry Bliss, and Midnight Salt"
               referrerPolicy="no-referrer"
+              loading="lazy"
               className="w-full max-w-[420px] h-auto object-contain transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
             />
           </div>

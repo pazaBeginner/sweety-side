@@ -4,7 +4,7 @@ import {
   ChocoMiniIcon,
   SearchIcon,
   UserIcon,
-} from '../Elements/MelloIcons';
+} from "../Elements/MelloIcons";
 
 const Navbar = ({
   cartCount,
@@ -18,7 +18,7 @@ const Navbar = ({
       {/* Announcement Bar */}
       <div className="bg-[#372116] text-[#FFF6E8] h-8 md:h-9 px-4 flex items-center justify-center gap-2 text-[11.5px] md:text-[12px] font-medium tracking-[0.01em]">
         <ChocoMiniIcon className="w-4 h-4 shrink-0" />
-        <span className="truncate">Meet your next favorite chocolate.</span>
+        <span className="truncate">Meet your next favorite Gabin.</span>
         <ChocoMiniIcon className="w-4 h-4 shrink-0" />
       </div>
 
@@ -30,14 +30,14 @@ const Navbar = ({
             href="#top"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: "smooth" });
             }}
             className="inline-flex items-center gap-2.5 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#372116] rounded-md shrink-0"
           >
-            <ChocoLogoMark className="w-6 h-6 transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-105" />
-            <span className="text-[20px] font-extrabold tracking-[-0.03em] text-[#372116]">
+            <ChocoLogoMark className="w-16 h-16 transition-transform duration-200 group-hover:rotate-[-6deg] group-hover:scale-105" />
+            {/* <span className="text-[20px] font-extrabold tracking-[-0.03em] text-[#372116]">
               MELLO
-            </span>
+            </span> */}
           </a>
 
           {/* Center Nav Links */}
@@ -46,9 +46,9 @@ const Navbar = ({
             className="hidden md:flex items-center gap-8 text-[13.5px] font-medium text-[#372116]"
           >
             {[
-              { label: 'Shop Chocolate', id: 'shop' },
-              { label: 'Our Story', id: 'story' },
-              { label: 'FAQs', id: 'faqs' },
+              { label: "Shop Gabin", id: "shop" },
+              { label: "Our Story", id: "story" },
+              { label: "FAQs", id: "faqs" },
             ].map((item) => (
               <button
                 key={item.id}
@@ -105,21 +105,21 @@ const Navbar = ({
         <div className="flex md:hidden items-center justify-center gap-6 py-1.5 border-t border-[#372116]/10 text-[12.5px] font-medium text-[#372116]">
           <button
             type="button"
-            onClick={() => onNavigateSection('shop')}
+            onClick={() => onNavigateSection("shop")}
             className="hover:text-[#965B38] cursor-pointer"
           >
             Shop Chocolate
           </button>
           <button
             type="button"
-            onClick={() => onNavigateSection('story')}
+            onClick={() => onNavigateSection("story")}
             className="hover:text-[#965B38] cursor-pointer"
           >
             Our Story
           </button>
           <button
             type="button"
-            onClick={() => onNavigateSection('faqs')}
+            onClick={() => onNavigateSection("faqs")}
             className="hover:text-[#965B38] cursor-pointer"
           >
             FAQs

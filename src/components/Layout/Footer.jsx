@@ -10,12 +10,12 @@ const Footer = ({ onNavigateSection, onSelectProduct, onOpenInfoModal }) => {
           <div>
             <div className="inline-flex items-center gap-2.5">
               <ChocoLogoMark className="w-6 h-6" />
-              <span className="text-[22px] font-extrabold tracking-[-0.03em] text-[#FFFDF9]">
-                MELLO
+              <span className="text-[22px] font-extrabold font-chewy tracking-wide text-[#FFFDF9]">
+                Sweety Side
               </span>
             </div>
             <p className="text-[13.5px] text-[#E6D6C7] mt-2.5">
-              Chocolate for your everyday happy.
+              Gabin make your everyday happy.
             </p>
           </div>
 
@@ -31,7 +31,7 @@ const Footer = ({ onNavigateSection, onSelectProduct, onOpenInfoModal }) => {
                     onClick={() => onNavigateSection('shop')}
                     className="hover:text-[#FFE265] transition-colors cursor-pointer"
                   >
-                    Shop Chocolate
+                    Shop Gabin
                   </button>
                 </li>
                 <li>
@@ -103,15 +103,15 @@ const Footer = ({ onNavigateSection, onSelectProduct, onOpenInfoModal }) => {
 
         {/* Giant Brand Wordmark */}
         <div className="mt-12 md:mt-16 mb-8 select-none overflow-hidden">
-          <div className="text-[#FFE265] font-extrabold text-[clamp(4.75rem,18vw,13.5rem)] leading-[0.86] tracking-[-0.045em]">
-            MELLO
+          <div className="text-[#FFE265] font-extrabold font-chewy tracking-wide text-[clamp(4.75rem,18vw,13.5rem)] leading-[0.86] tracking-[-0.045em]">
+            Sweety Side
           </div>
         </div>
 
         {/* Bottom Legal & Flavor Dots */}
         <div className="border-t border-[#FFF6E8]/20 pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-[11.5px] text-[#C8B6A8]">
-            Portfolio concept. Fictional brand.
+            Copyright &copy; {new Date().getFullYear()} Sweety Side.
           </p>
 
           <div className="flex items-center gap-2">

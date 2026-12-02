@@ -17,12 +17,11 @@ const MelloMixDarkBanner = ({ onExploreMix }) => {
             <h2 className="mt-5 text-[clamp(2rem,3.6vw,3.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#FFFDF9]">
               Meet the whole
               <br />
-              Mello mood.
+              Sweety mood.
             </h2>
 
             <p className="mt-4 text-[14.5px] md:text-[15.5px] leading-[1.6] text-[#E6D6C7] max-w-[390px]">
-              Four flavors. One delicious introduction. Discover your favorite, share a
-              few squares, and keep the debate going.
+              Empat varian rasa. Satu perkenalan yang lezat. Temukan favorit Anda, bagikan beberapa potong, dan teruskan perdebatan seru mengenainya.
             </p>
 
             <div className="mt-7">
@@ -38,6 +37,7 @@ const MelloMixDarkBanner = ({ onExploreMix }) => {
               src={MELLO_MIX_PRODUCT.darkImage}
               alt="MELLO MIX 4 flavors yellow gift box with Milk Melt, Caramel Crunch, Berry Bliss, and Midnight Salt"
               referrerPolicy="no-referrer"
+              loading="lazy"
               className="w-full max-w-[430px] h-auto object-contain transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
             />
           </div>

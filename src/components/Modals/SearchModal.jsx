@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ALL_CATALOG_ITEMS } from '../../data/melloData';
 import { CloseIcon, SearchIcon } from '../Elements/MelloIcons';
 
-const CATEGORIES = ['All', 'Milk', 'Dark', 'Bundles'];
+const CATEGORIES = ['All', 'Cream & Cookies', 'Chocolate', 'Red Velvet', 'Matcha', 'Bundles'];
 
 const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
   const [query, setQuery] = useState('');
@@ -133,11 +133,11 @@ const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
           {filteredItems.length === 0 ? (
             <div className="py-10 text-center">
               <p className="text-[15px] font-bold text-[#372116]">
-                No chocolates matched &ldquo;{query}&rdquo;
+                No Gabin matched &ldquo;{query}&rdquo;
               </p>
               <p className="text-[13px] text-[#5C4334] mt-1">
-                Try searching for &ldquo;milk&rdquo;, &ldquo;caramel&rdquo;,
-                &ldquo;strawberry&rdquo;, or &ldquo;sea salt&rdquo;.
+                Try searching for &ldquo;cream&rdquo;, &ldquo;cookies&rdquo;,
+                &ldquo;choco&rdquo;, &ldquo;red velvet&rdquo; or &ldquo;matcha&rdquo;.
               </p>
             </div>
           ) : (
@@ -172,7 +172,7 @@ const SearchModal = ({ isOpen, onClose, onSelectProduct, onAddToCart }) => {
                         {item.tagline} {item.description}
                       </p>
                       <p className="text-[13px] font-bold text-[#372116] mt-1 tabular-nums">
-                        ${item.price.toFixed(2)}
+                        {(item.price).toLocaleString('id-ID', { style: 'currency', currency: 'IDR' })}
                       </p>
                     </div>
                   </div>
